@@ -19,9 +19,39 @@
 Every exercise includes:
 - Web-optimized looping .mp4 (H.264, yuv420p, +faststart, muted)
 - Matching .jpg poster frame (720x1280)
-- Clean metadata in nimations-manifest-v1.0.json and manifest-108.csv (equipment, group, camera, primary_highlight, secondary_highlight)
+- Clean metadata in [animations-manifest-v1.0.json](animations-manifest-v1.0.json) and [manifest-108.csv](manifest-108.csv) (equipment, group, camera, primary_highlight, secondary_highlight)
 
 *Coming in v2.0: Multi-sport 3D animation pack (Basketball, Soccer, Boxing, Golf, Tennis & more).*
+
+## Build an offline exercise pack
+
+Use Python 3.9+ in a checkout or extracted source archive. No extra packages
+or network access are needed. To list the five dumbbell chest exercises and
+pack just those videos and posters, run:
+
+```sh
+python3 pack.py --equipment Dumbbell --group Chest --list
+python3 pack.py --equipment Dumbbell --group Chest -o chest.zip
+```
+
+Run `python3 pack.py --list` to see every slug, exercise, equipment and group.
+Equipment and group names are case-insensitive. Combine filters to narrow the
+selection or repeat `--slug` to pick individual exercises:
+
+```sh
+python3 pack.py --slug bw-pushup --slug bw-plank -o bodyweight.zip
+python3 pack.py -o full-library.zip
+```
+
+Extract the ZIP and resolve `video` and `poster` relative to `manifest.json`.
+For example, `bw-plank` uses `videos/bw-plank.mp4` and `posters/bw-plank.jpg`.
+The source manifest uses the website's `/animations-media/` prefix and stays
+unchanged. Each entry retains its credit and page URL. Every pack includes
+`LICENSE` and `CREDIT.md`. Display the attribution below when publishing.
+
+Choose a new output filename. An existing file, an empty selection, an
+unmatched slug or missing media stops the export. To test the packer, run
+`python3 -m unittest discover -s tests -v`.
 
 ## Required Attribution (CC BY 4.0)
 
